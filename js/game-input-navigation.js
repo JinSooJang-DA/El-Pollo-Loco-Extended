@@ -34,6 +34,7 @@ function handleGameOverArrowNavigation(event) {
 function getStartScreenControls() {
     const bgmMenu = document.getElementById('bgmMenu');
     const gameMenu = document.querySelector('.game-menu');
+    const startMapButton = document.getElementById('startMapBtn');
     const startButton = document.getElementById('startBtn');
     const soundButton = document.getElementById('soundBtn');
 
@@ -41,6 +42,7 @@ function getStartScreenControls() {
         bgmMenu?.querySelector('summary'),
         soundButton,
         gameMenu?.querySelector('summary'),
+        startMapButton,
         startButton
     ].filter(control => control && control.getClientRects().length > 0);
 }
@@ -78,6 +80,11 @@ function handleStartScreenArrowNavigation(event) {
  * @returns {Element|null} The next control, if any.
  */
 function getStartScreenNextControl(event, controls) {
+    const mapButton = document.getElementById('startMapBtn');
+    const startButton = document.getElementById('startBtn');
+    const hasMap = mapButton && controls.includes(mapButton);
+    if (hasMap && document.activeElement === startButton && event.key === 'ArrowUp') return mapButton;
+    if (hasMap && document.activeElement === mapButton && event.key === 'ArrowDown') return startButton;
     if (event.key === 'ArrowLeft') return controls[0];
     if (event.key === 'ArrowRight' || event.key === 'ArrowUp') return controls[1];
     if (event.key === 'ArrowDown') return controls[2];
@@ -150,6 +157,7 @@ function handleArrowNavigation(event) {
  */
 function handleGlobalArrowNavigation(event) {
     if (scrollDialogContent(event)) return true;
+    if (typeof handleVillageMapArrowNavigation === 'function' && handleVillageMapArrowNavigation(event)) return true;
     if (handleBgmMenuArrowNavigation(event)) return true;
     if (handleUiArrowNavigation(event)) return true;
     return handleGameOverArrowNavigation(event);

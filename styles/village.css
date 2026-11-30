@@ -265,10 +265,74 @@
 
 .village-small-btn {
     min-height: 40px;
-    padding: 6px 14px;
+    padding: 8px 18px;
     font-size: 13px;
-    background: linear-gradient(180deg, #8d6b55 0%, #5e4434 100%);
-    box-shadow: none;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: #fff3f2;
+    background: linear-gradient(180deg, #dc4c3e 0%, #9b2217 100%);
+    border: 2px solid #5c110a;
+    border-radius: 10px;
+    box-shadow: 0 3px 0 #4d0d07;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+}
+
+.village-small-btn:hover {
+    filter: brightness(1.1);
+}
+
+.village-small-btn:focus-visible {
+    outline: 3px solid #ffd84d;
+    outline-offset: 2px;
+}
+
+.reset-confirm-overlay {
+    z-index: 35;
+    background: rgba(15, 7, 3, 0.8);
+}
+
+.reset-confirm-card {
+    width: min(400px, calc(100% - 32px));
+    padding: 24px 22px;
+    border-radius: 16px;
+    border: 3px solid #b5382a;
+    background: linear-gradient(180deg, #4b2a17 0%, #2b170b 100%);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+    color: #fff2d6;
+    text-align: center;
+}
+
+.reset-confirm-card h3 {
+    margin: 0 0 10px;
+    font: 24px/1.2 'Rye', cursive, serif;
+    color: #ff7b6b;
+}
+
+.reset-confirm-card p {
+    margin: 0 0 20px;
+    font: 14px/1.5 Arial, sans-serif;
+    color: #f3dfbd;
+}
+
+.reset-confirm-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.reset-cancel-btn,
+.reset-danger-btn {
+    min-width: 130px;
+    min-height: 44px;
+    font-size: 14px;
+}
+
+.reset-danger-btn {
+    background: linear-gradient(180deg, #dc4c3e 0%, #9b2217 100%);
+    border-color: #5c110a;
+    color: #fff3f2;
 }
 
 /* Phones in landscape: keep everything large, just tighten the spacing. */
@@ -327,21 +391,4 @@
     font-size: 14px;
     font-weight: 700;
     color: #ffd84d;
-}
-
-/* Game Over: what the run cost */
-.run-loss-note {
-    max-width: 80%;
-    margin: 6px auto 10px;
-    padding: 8px 14px;
-    border-radius: 12px;
-    background: rgba(42, 26, 16, 0.85);
-    border: 2px solid #ffcf6b;
-    color: #ffe3a3;
-    font: 700 16px/1.35 Arial, sans-serif;
-    text-align: center;
-}
-
-.run-loss-note.d-none {
-    display: none;
 }

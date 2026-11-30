@@ -72,8 +72,210 @@
     to { opacity: 1; transform: none; }
 }
 
+/* Boss Chicken speech bubble for Game Over loot summary */
+.run-loss-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    max-width: min(620px, 92%);
+    margin: 4px auto 14px;
+    z-index: 2;
+    animation: loss-bubble-pop 0.45s cubic-bezier(0.2, 1.35, 0.4, 1) 0.15s both;
+}
+
+.run-loss-note.d-none {
+    display: none;
+}
+
+.loss-note-boss {
+    width: 82px;
+    height: auto;
+    flex-shrink: 0;
+    transform: scaleX(-1) rotate(-4deg);
+    filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.55));
+    animation: loss-boss-strut 1.6s ease-in-out infinite alternate;
+}
+
+.loss-speech-bubble {
+    position: relative;
+    padding: 10px 18px 11px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #faf0d7 0%, #f5e6c8 60%, #ead3a6 100%);
+    border: 3px solid #4a2e16;
+    box-shadow: 0 4px 0 #4a2e16, 0 8px 18px rgba(0, 0, 0, 0.45);
+    color: #3b220e;
+    text-align: left;
+}
+
+/* Speech bubble tail pointing left toward El Pollo Loco */
+.loss-speech-bubble::before,
+.loss-speech-bubble::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    pointer-events: none;
+}
+
+.loss-speech-bubble::before {
+    left: -15px;
+    transform: translateY(-50%);
+    border-width: 10px 15px 10px 0;
+    border-color: transparent #4a2e16 transparent transparent;
+}
+
+.loss-speech-bubble::after {
+    left: -10px;
+    transform: translateY(-50%);
+    border-width: 7px 11px 7px 0;
+    border-color: transparent #f5e6c8 transparent transparent;
+}
+
+.loss-speech-quip {
+    margin: 0 0 6px;
+    font: 700 16px/1.2 'Rye', cursive, serif;
+    color: #4a2e16;
+    letter-spacing: 0.4px;
+}
+
+.loss-speech-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    font: 800 13px/1.2 Arial, sans-serif;
+    color: #3b220e;
+}
+
+.loss-tag {
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.loss-tag.is-lost {
+    background: rgba(181, 42, 30, 0.14);
+    border: 1.5px solid #b52a1e;
+    color: #9e1f14;
+}
+
+.loss-tag.is-safe {
+    background: rgba(46, 107, 39, 0.14);
+    border: 1.5px solid #2e6b27;
+    color: #21571b;
+}
+
+.loss-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 800;
+}
+
+.loss-stat.is-lost {
+    color: #a62116;
+    font-size: 15px;
+}
+
+.loss-stat img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    vertical-align: middle;
+}
+
+.loss-stat .egg-dot {
+    width: 13px;
+    height: 17px;
+    margin: 0;
+    border: 1.5px solid #4a2e16;
+}
+
+.loss-divider {
+    color: rgba(74, 46, 22, 0.45);
+    font-weight: 900;
+    margin: 0 2px;
+}
+
+.loss-amp {
+    color: rgba(59, 34, 14, 0.7);
+    font-weight: 700;
+}
+
+@keyframes loss-bubble-pop {
+    from { opacity: 0; transform: translateY(10px) scale(0.92); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes loss-boss-strut {
+    from { transform: scaleX(-1) rotate(-4deg) translateY(0); }
+    to { transform: scaleX(-1) rotate(3deg) translateY(-4px); }
+}
+
+/* Carved western wooden signboard style for Game Over buttons */
+#restartScreen:not(.menu-credits-mode) .end-secondary-row .western-ending-button {
+    position: relative;
+    min-width: 162px;
+    padding: 11px 24px;
+    border-radius: 12px;
+    border: 3px solid #4a2e16;
+    background:
+        radial-gradient(circle at 12px 10px, rgba(255, 228, 165, 0.75) 2.5px, transparent 3px),
+        radial-gradient(circle at calc(100% - 12px) 10px, rgba(255, 228, 165, 0.75) 2.5px, transparent 3px),
+        linear-gradient(180deg, #df943f 0%, #b35f24 52%, #7c3b14 100%);
+    box-shadow:
+        inset 0 2px 0 rgba(255, 241, 207, 0.55),
+        inset 0 -2px 0 rgba(59, 34, 14, 0.45),
+        0 5px 0 #3b220e,
+        0 8px 16px rgba(0, 0, 0, 0.45);
+    color: #fff3cf;
+    text-shadow: 0 2px 0 #3b220e;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+
+#restartScreen:not(.menu-credits-mode) .end-secondary-row .western-ending-button:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow:
+        inset 0 2px 0 rgba(255, 241, 207, 0.65),
+        inset 0 -2px 0 rgba(59, 34, 14, 0.45),
+        0 6px 0 #3b220e,
+        0 10px 18px rgba(0, 0, 0, 0.5);
+}
+
+#restartScreen:not(.menu-credits-mode) .end-secondary-row .western-ending-button:active {
+    transform: translateY(3px);
+    box-shadow:
+        inset 0 2px 0 rgba(255, 241, 207, 0.4),
+        0 2px 0 #3b220e,
+        0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+#restartScreen:not(.menu-credits-mode) .end-secondary-row .western-ending-button:focus-visible {
+    outline: 3px solid #ffd84d;
+    outline-offset: 3px;
+}
+
 @media (max-height: 500px) {
-    .loss-banner-top { font-size: 20px; }
-    .loss-banner-main { font-size: 42px; }
-    .loss-banner-hero { width: 180px; }
+    .loss-banner { margin-bottom: 2px; }
+    .loss-banner-top { font-size: 18px; }
+    .loss-banner-main { font-size: 38px; }
+    .loss-banner-hero { width: 150px; }
+    .run-loss-note { gap: 10px; margin: 2px auto 8px; }
+    .loss-note-boss { width: 58px; }
+    .loss-speech-bubble { padding: 7px 12px 8px; }
+    .loss-speech-quip { font-size: 13px; margin-bottom: 4px; }
+    .loss-speech-summary { font-size: 11px; gap: 4px 6px; }
+    .loss-stat.is-lost { font-size: 13px; }
+    .loss-stat img { width: 15px; height: 15px; }
+    #restartScreen:not(.menu-credits-mode) .end-secondary-row .western-ending-button {
+        min-width: 134px;
+        padding: 8px 16px;
+        font-size: 14px;
+    }
 }

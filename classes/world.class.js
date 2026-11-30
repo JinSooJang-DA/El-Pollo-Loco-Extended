@@ -137,11 +137,12 @@ class World {
     }
 
     /**
-     * Returns how big the boss is on this level: 0.7 on level 1 up to about 1.24 on level 10.
-     * From level 2 his head needs Jumping Beans, on level 10 the second Jumping Beans.
+     * Returns how big the boss is on this level: 0.7 on level 1, 0.71 on level 2 (reachable with base jump),
+     * scaling up to about 1.24 on level 10.
      * @returns {number} Size factor for the boss.
      */
     getBossScale() {
+        if (this.levelNumber === 2) return 0.71;
         return 0.7 + (this.levelNumber - 1) * 0.06;
     }
 
@@ -327,9 +328,45 @@ class World {
         let hasLoot = loot.coins > 0 || loot.eggs > 0;
         note.classList.toggle('d-none', isVictory || !hasLoot);
         if (isVictory || !hasLoot) return;
-        let amount = loot.coins + ' coins and ' + loot.eggs + ' eggs';
-        note.textContent = canRevive
-            ? 'Use an extra life to keep the ' + amount + ' from this run!'
-            : 'You lost the ' + amount + ' picked up in this run. Bought costumes and food are safe.';
+
+        let quip = document.getElementById('runLossQuip');
+        let summary = document.getElementById('runLossSummary');
+        if (!quip || !summary) return;
+
+        quip.textContent = canRevive
+            ? '"Bawk! Revive now to keep your loot!"'
+            : '"Bawk-bawk! Thanks for the loot!"';
+
+        let lostItems = [];
+        if (loot.coins > 0) {
+            lostItems.push(
+                '<span class="loss-stat is-lost">' +
+                '<img src="img/coin-full.webp" alt="Coins">' +
+                (canRevive ? loot.coins : '-' + loot.coins) +
+                '</span>'
+            );
+        }
+        if (loot.eggs > 0) {
+            lostItems.push(
+                '<span class="loss-stat is-lost">' +
+                '<i class="egg-dot" aria-label="Eggs"></i>' +
+                (canRevive ? loot.eggs : '-' + loot.eggs) +
+                '</span>'
+            );
+        }
+
+        let label = canRevive ? 'AT RISK:' : 'LOST:';
+        let safePart = canRevive
+            ? '<span class="loss-divider">|</span><span class="loss-tag is-safe">EXTRA LIFE READY</span>'
+            : '<span class="loss-divider">|</span>' +
+              '<span class="loss-tag is-safe">SAFE:</span>' +
+              '<span class="loss-stat"><img src="img/shop/poncho.webp" alt="">Costumes</span>' +
+              '<span class="loss-amp">&amp;</span>' +
+              '<span class="loss-stat"><img src="img/shop/taco.webp" alt="">Food</span>';
+
+        summary.innerHTML =
+            '<span class="loss-tag is-lost">' + label + '</span>' +
+            lostItems.join('') +
+            safePart;
     }
 }

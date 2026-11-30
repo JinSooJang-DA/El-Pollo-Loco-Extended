@@ -35,6 +35,7 @@ function init() {
     bindTouchEvents();
     initGameMenuControls();
     initPlaylist();
+    if (typeof syncStartMapButton === 'function') syncStartMapButton();
     playStartVideo();
     playBgm(audioHub.bgmMenu);
     unlockAudioOnFirstInteraction();

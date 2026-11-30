@@ -21,6 +21,7 @@ function showVillage() {
  * Hides the village screen.
  */
 function hideVillage() {
+    document.getElementById('resetConfirmDialog')?.classList.add('d-none');
     document.getElementById('villageScreen')?.classList.add('d-none');
 }
 
@@ -44,8 +45,6 @@ function renderVillage() {
     renderShopAlert();
     renderShopCards('villageCostumes', Object.keys(COSTUMES), createCostumeCard);
     renderShopCards('villageFoods', Object.keys(FOODS), createFoodCard);
-    let resetBtn = document.getElementById('villageResetBtn');
-    resetBtn.textContent = villageResetArmed ? 'CLICK AGAIN TO RESET' : 'RESET PROGRESS';
 }
 
 /**
@@ -267,13 +266,29 @@ function finishPurchase() {
 }
 
 /**
- * Resets all progress after a second click.
+ * Opens the "Are you sure?" confirmation dialog before resetting progress.
  */
 function confirmResetProgress() {
-    if (!villageResetArmed) {
-        villageResetArmed = true;
-        return renderVillage();
-    }
+    let dialog = document.getElementById('resetConfirmDialog');
+    if (!dialog) return executeResetProgress();
+    dialog.classList.remove('d-none');
+    requestAnimationFrame(() => document.getElementById('resetCancelBtn')?.focus());
+}
+
+/**
+ * Closes the reset confirmation dialog without resetting.
+ */
+function closeResetConfirmDialog() {
+    document.getElementById('resetConfirmDialog')?.classList.add('d-none');
+    document.getElementById('villageResetBtn')?.focus();
+}
+
+/**
+ * Resets all saved progress after user confirmation.
+ */
+function executeResetProgress() {
+    document.getElementById('resetConfirmDialog')?.classList.add('d-none');
+    if (typeof hasGameStarted !== 'undefined') hasGameStarted = false;
     resetProgress();
     resetExtraLifeGame();
     hideVillage();

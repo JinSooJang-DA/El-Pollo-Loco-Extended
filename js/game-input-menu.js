@@ -155,6 +155,12 @@ function getOpenMenuDialog() {
  */
 function handleGameMenuEscape(event) {
     if (event.key !== 'Escape' || event.repeat) return;
+    let resetDialog = document.getElementById('resetConfirmDialog');
+    if (resetDialog && !resetDialog.classList.contains('d-none')) {
+        consumeEscapeEvent(event);
+        closeResetConfirmDialog();
+        return;
+    }
     if (isMenuCreditsOpen()) return closeCreditsForEscape(event);
     if (closeMenuDialog()) return consumeEscapeEvent(event);
     if (isGameplayFlowOverlayVisible()) return;

@@ -217,7 +217,33 @@ function ensureGameBgm() {
 /**
  * Starts a new game at Level 1.
  */
+let hasGameStarted = false;
+
+/**
+ * Shows or hides the Map button above Start Game based on whether the game has started.
+ */
+function syncStartMapButton() {
+    let mapBtn = document.getElementById('startMapBtn');
+    if (!mapBtn) return;
+    let active = hasGameStarted || (typeof hasVillageProgress === 'function' && hasVillageProgress());
+    mapBtn.classList.toggle('d-none', !active);
+}
+
+/**
+ * Opens the village map directly from the start screen.
+ */
+function openMapFromStartScreen() {
+    stopStartVideo();
+    document.getElementById('loadingScreen')?.remove();
+    document.getElementById('startControls')?.classList.add('d-none');
+    document.getElementById('startScreen').classList.add('d-none');
+    deactivatePlaylist();
+    showVillage();
+}
+
 function startGame() {
+    hasGameStarted = true;
+    syncStartMapButton();
     stopSoundEffects();
     resetPauseState();
     keyboard = new Keyboard();
@@ -290,6 +316,7 @@ function stopActiveWorld() {
  * Restores the start screen, its controls, and the intro video.
  */
 function showStartScreen() {
+    syncStartMapButton();
     document.getElementById('startControls')?.classList.remove('d-none');
     document.getElementById('startScreen').classList.remove('d-none');
     resetStartScreenMenuState();

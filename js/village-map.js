@@ -80,7 +80,82 @@ function renderShopAlert() {
  */
 function showVillageMap() {
     setVillageView(false);
-    document.querySelector('#villageLevels .map-node.is-next')?.focus();
+    let target = document.querySelector('#villageLevels .map-node.is-next')
+        || Array.from(document.querySelectorAll('#villageLevels .map-node:not(:disabled)')).pop()
+        || document.getElementById('villageShopBtn');
+    target?.focus();
+}
+
+/**
+ * Returns all enabled map nodes and the shop button with their map coordinates.
+ * @returns {{element: HTMLElement, x: number, y: number}[]} Navigable map targets.
+ */
+function getMapNavigableTargets() {
+    let nodes = Array.from(document.querySelectorAll('#villageLevels .map-node'))
+        .map((element, index) => ({ element, x: MAP_NODES[index][0], y: MAP_NODES[index][1] }))
+        .filter(item => !item.element.disabled);
+    let shopBtn = document.getElementById('villageShopBtn');
+    if (shopBtn) nodes.push({ element: shopBtn, x: 500, y: 280 });
+    return nodes;
+}
+
+/**
+ * Moves focus freely in 2D across enabled map levels and the shop.
+ * @param {KeyboardEvent} event The pressed arrow key.
+ * @returns {boolean} Whether map navigation handled the key.
+ */
+function handleVillageMapArrowNavigation(event) {
+    let map = document.getElementById('villageMap');
+    let screen = document.getElementById('villageScreen');
+    if (!screen || screen.classList.contains('d-none') || !map || map.classList.contains('d-none')) return false;
+
+    let targets = getMapNavigableTargets();
+    let current = targets.find(item => item.element === document.activeElement);
+    if (!current) return false;
+
+    let next = findBestMapTargetInDirection(current, targets, event.key);
+    if (!next) return true;
+    event.preventDefault();
+    next.element.focus();
+    return true;
+}
+
+/**
+ * Picks the closest enabled map target in the requested arrow direction.
+ * @param {{element: HTMLElement, x: number, y: number}} current Focused target.
+ * @param {{element: HTMLElement, x: number, y: number}[]} targets All targets.
+ * @param {string} key Arrow key name.
+ * @returns {{element: HTMLElement, x: number, y: number}|null} Best next target.
+ */
+function findBestMapTargetInDirection(current, targets, key) {
+    let best = null;
+    let bestScore = Infinity;
+    targets.forEach(candidate => {
+        if (candidate.element === current.element) return;
+        let dx = candidate.x - current.x;
+        let dy = candidate.y - current.y;
+        let score = getMapDirectionScore(dx, dy, key);
+        if (score < bestScore) {
+            bestScore = score;
+            best = candidate;
+        }
+    });
+    return best;
+}
+
+/**
+ * Scores a candidate target for a given arrow direction (lower is better, Infinity if wrong direction).
+ * @param {number} dx Horizontal delta.
+ * @param {number} dy Vertical delta.
+ * @param {string} key Arrow key name.
+ * @returns {number} Directional distance score.
+ */
+function getMapDirectionScore(dx, dy, key) {
+    if (key === 'ArrowRight' && dx > 20) return dx + Math.abs(dy) * 1.8;
+    if (key === 'ArrowLeft' && dx < -20) return -dx + Math.abs(dy) * 1.8;
+    if (key === 'ArrowDown' && dy > 20) return dy + Math.abs(dx) * 1.2;
+    if (key === 'ArrowUp' && dy < -20) return -dy + Math.abs(dx) * 1.2;
+    return Infinity;
 }
 
 /**

@@ -164,9 +164,15 @@
                     <source src="videos/stat-video.mp4" type="video/mp4">
                 </video>
 
-                <button id="startBtn" class="western-action-button western-start-button" onclick="startGame()">
-                    START GAME
-                </button>
+                <div class="start-screen-actions">
+                    <button id="startMapBtn" class="western-action-button western-start-button d-none" type="button"
+                        onclick="openMapFromStartScreen()">
+                        MAP
+                    </button>
+                    <button id="startBtn" class="western-action-button western-start-button" onclick="startGame()">
+                        START GAME
+                    </button>
+                </div>
             </div>
 
             <!-- Start screen keyboard guide -->
@@ -326,6 +332,21 @@
                 </div>
             </div>
 
+            <!-- Reset progress confirmation modal -->
+            <div id="resetConfirmDialog" class="overlay-screen reset-confirm-overlay d-none" role="alertdialog"
+                aria-modal="true" aria-labelledby="resetConfirmTitle">
+                <div class="reset-confirm-card">
+                    <h3 id="resetConfirmTitle">ARE YOU SURE?</h3>
+                    <p>This will permanently reset all coins, eggs, unlocked levels, costumes, and food.</p>
+                    <div class="reset-confirm-actions">
+                        <button id="resetCancelBtn" class="western-action-button reset-cancel-btn" type="button"
+                            onclick="closeResetConfirmDialog()">CANCEL</button>
+                        <button id="resetConfirmBtn" class="western-action-button reset-danger-btn" type="button"
+                            onclick="executeResetProgress()">YES, RESET</button>
+                    </div>
+                </div>
+            </div>
+
             <!-- Extra life reward screen -->
             <div id="extraLifeRewardScreen" class="overlay-screen d-none">
                 <div class="level-rules-card">
@@ -363,7 +384,13 @@
                         <img class="loss-banner-hero" src="img/gameover/hero-down.webp" alt="">
                     </div>
                 </div>
-                <p id="runLossNote" class="run-loss-note d-none" aria-live="polite"></p>
+                <div id="runLossNote" class="run-loss-note d-none" aria-live="polite">
+                    <img class="loss-note-boss" src="img/4_boss/v2/alert/1.webp" alt="El Pollo Loco">
+                    <div class="loss-speech-bubble">
+                        <p id="runLossQuip" class="loss-speech-quip"></p>
+                        <div id="runLossSummary" class="loss-speech-summary"></div>
+                    </div>
+                </div>
 
                 <div id="endCredits" class="end-credits d-none" aria-label="End credits">
                     <video id="endVideo" class="end-bg" autoplay muted loop playsinline
