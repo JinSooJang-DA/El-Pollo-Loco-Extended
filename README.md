@@ -3,7 +3,7 @@
 An extended 2D jump-and-run browser game built with vanilla JavaScript and HTML5 Canvas.
 An expanded edition of [El Pollo Loco](https://github.com/JinSooJang-DA/el-pollo-loco) featuring redesigned characters, 10 levels on an interactive Treasure Map, a Village Shop with upgradeable costumes and healing food, infinite maraca combat, and story cinematics.
 
-**[▶ Play it live](https://jinsoojang-da.github.io/El-Pollo-Loco-Extended/)**
+**[▶ Play it live](https://el-pollo-loco.iamjin.de/)**
 
 ![Gameplay](docs/screenshots/gameplay.webp)
 
