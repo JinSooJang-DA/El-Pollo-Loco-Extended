@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor temporary files
+*.swp
+*.swo
+*~
+
+# Claude skills (local only, not part of the game)
+_skills/
+.claude/

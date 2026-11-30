@@ -1,0 +1,137 @@
+/* Level tip card (replaces the old tip images) */
+.level-rules-card {
+    container-type: size;
+}
+
+.tip-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    align-items: center;
+    gap: 2cqh 3cqw;
+    width: min(92cqw, 140cqh);
+    height: 62cqh;
+    padding: 9cqh 4cqw 4cqh;
+    box-sizing: border-box;
+    border-radius: 3cqh;
+    background:
+        radial-gradient(ellipse at 30% 40%, rgba(255, 200, 120, 0.12), transparent 60%),
+        #3a2416;
+    border: 1.2cqh solid #e09a3c;
+    box-shadow:
+        inset 0 0 0 0.6cqh #54270f,
+        inset 0 0 0 1.2cqh rgba(255, 216, 140, 0.55),
+        0 1.5cqh 4cqh rgba(0, 0, 0, 0.55);
+    color: #fff4d6;
+    text-align: left;
+}
+
+.tip-card-header {
+    position: absolute;
+    top: -6cqh;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 1.5cqh;
+    padding: 1.2cqh 4cqh 1.2cqh 1.2cqh;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffd27a 0%, #e09a3c 60%, #b96729 100%);
+    border: 0.8cqh solid #54270f;
+    box-shadow: 0 0.8cqh 0 #351808;
+    font-family: 'Rye', cursive, serif;
+    font-size: 6.5cqh;
+    line-height: 1;
+    color: #fff4d6;
+    text-shadow: 0.4cqh 0.4cqh 0 #4b220d;
+    white-space: nowrap;
+}
+
+.tip-card-face {
+    width: 9cqh;
+    height: 9cqh;
+    border-radius: 50%;
+    border: 0.5cqh solid #54270f;
+    background: #f6e3c0;
+    object-fit: cover;
+}
+
+.tip-card-art {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.tip-card-img {
+    max-width: 100%;
+    max-height: 40cqh;
+    object-fit: contain;
+    filter: drop-shadow(0 1cqh 1.2cqh rgba(0, 0, 0, 0.45));
+}
+
+.tip-card.is-flutter .tip-card-img {
+    transform: translateY(-3cqh) rotate(-12deg);
+}
+
+.tip-card.is-boss .tip-card-img {
+    max-height: 46cqh;
+}
+
+.tip-card-egg {
+    position: absolute;
+    right: 8%;
+    bottom: 10%;
+    width: 7cqh;
+    height: 9cqh;
+}
+
+.tip-card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2cqh;
+}
+
+.tip-card-level {
+    padding: 0.8cqh 3cqh;
+    border-radius: 1cqh;
+    background: linear-gradient(180deg, #ffd27a, #e09a3c);
+    border: 0.5cqh solid #54270f;
+    color: #4b220d;
+    font-family: 'Rye', cursive, serif;
+    font-size: 4.2cqh;
+}
+
+.level-rules-card .tip-card-title {
+    margin: 0;
+    font-family: 'Rye', cursive, serif;
+    font-size: 6.4cqh;
+    line-height: 1.1;
+    color: #ffcf6b;
+    text-shadow: 0.4cqh 0.4cqh 0 #2a1408;
+}
+
+.level-rules-card .tip-card-text {
+    display: block;
+    margin: 0;
+    font: 700 3.9cqh/1.35 Arial, sans-serif;
+    color: #fff4d6;
+}
+
+/* Rules strip under the card (from levels/rules/levelN.txt) */
+.level-rules-card #levelRulesText {
+    display: block;
+    width: min(92cqw, 140cqh);
+    margin: 0;
+    padding: 1.4cqh 3cqh;
+    box-sizing: border-box;
+    border-radius: 2cqh;
+    background: rgba(42, 26, 16, 0.85);
+    border: 0.4cqh solid rgba(255, 207, 107, 0.6);
+    white-space: pre-line;
+    text-align: left;
+    font: 700 3.3cqh/1.45 Arial, sans-serif;
+    color: #ffe3a3;
+}

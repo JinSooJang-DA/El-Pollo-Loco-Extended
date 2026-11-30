@@ -1,0 +1,347 @@
+/* Village screen: level select and shop. Large, roomy cards that scroll on small screens. */
+
+.village-screen {
+    z-index: 30;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    padding: 0;
+    box-sizing: border-box;
+    background:
+        linear-gradient(180deg, rgba(48, 26, 70, 0.94), rgba(120, 52, 40, 0.94));
+}
+
+.village-screen.d-none {
+    display: none;
+}
+
+.village-card {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 16px 20px;
+    box-sizing: border-box;
+    color: #fff4d6;
+    font-family: Arial, sans-serif;
+    background: rgba(42, 26, 16, 0.82);
+    border-left: 4px solid #54270f;
+    border-right: 4px solid #54270f;
+    scrollbar-width: thin;
+    scrollbar-color: #b96729 rgba(0, 0, 0, 0.25);
+}
+
+/* Title and wallet stay visible while scrolling. */
+.village-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 0 -16px;
+    padding: 10px 160px 10px 16px;
+    background: linear-gradient(180deg, #3b2414 0%, #2e1c10 100%);
+    border-bottom: 3px solid #54270f;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+
+.village-card h2 {
+    margin: 0;
+    font-family: 'Rye', cursive, serif;
+    font-size: 28px;
+    color: #ffcf6b;
+    text-shadow: 2px 2px 0 #4b220d;
+}
+
+.village-card h3 {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin: 22px 0 12px;
+    padding-bottom: 6px;
+    font-family: 'Rye', cursive, serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    color: #ffe3a3;
+    border-bottom: 2px dashed rgba(255, 226, 160, 0.3);
+}
+
+.village-card h3 small {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #d9c4a0;
+    letter-spacing: 0;
+}
+
+.village-wallet {
+    display: flex;
+    gap: 18px;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.village-wallet span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.village-wallet img {
+    width: 30px;
+    height: 30px;
+}
+
+.village-wallet .egg-dot {
+    width: 22px;
+    height: 28px;
+}
+
+.egg-dot {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 17px;
+    height: 22px;
+    border-radius: 50% 50% 50% 50% / 58% 58% 42% 42%;
+    background: radial-gradient(circle at 35% 30%, #fffdf5, #e6cc9c 70%);
+    border: 1.5px solid #7a5a30;
+}
+
+.shop-buy-btn,
+.village-small-btn {
+    font-family: 'Rye', cursive, serif;
+    color: #fff1cf;
+    background: linear-gradient(180deg, #df943f 0%, #b96729 48%, #854019 100%);
+    border: 3px solid #54270f;
+    border-radius: 12px;
+    box-shadow: inset 0 2px 0 #f4b760, inset 0 -3px 0 #622d13;
+    text-shadow: 1px 1px 0 #4b220d;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.shop-buy-btn:disabled {
+    filter: grayscale(0.8) brightness(0.7);
+    cursor: not-allowed;
+}
+
+.shop-buy-btn:not(:disabled):hover,
+.village-small-btn:hover {
+    filter: brightness(1.12);
+}
+
+/* Shop cards */
+.village-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 14px;
+}
+
+.shop-card {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    grid-template-areas:
+        "icon body"
+        "buy buy";
+    gap: 12px 14px;
+    align-items: center;
+    padding: 14px;
+    background: linear-gradient(180deg, rgba(255, 236, 196, 0.13), rgba(255, 236, 196, 0.06));
+    border: 2px solid rgba(255, 226, 160, 0.35);
+    border-radius: 16px;
+}
+
+.shop-card.is-maxed {
+    border-color: rgba(124, 196, 106, 0.7);
+}
+
+.shop-icon-wrap {
+    grid-area: icon;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 220, 150, 0.28) 0%, rgba(255, 220, 150, 0) 70%);
+}
+
+.shop-icon {
+    width: 84px;
+    height: 84px;
+    object-fit: contain;
+}
+
+.shop-icon.is-missing {
+    display: none;
+}
+
+.shop-body {
+    grid-area: body;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.shop-name {
+    font-size: 19px;
+    line-height: 1.15;
+    color: #ffcf6b;
+}
+
+.shop-desc {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.3;
+    color: #fff4d6;
+}
+
+.shop-sub {
+    margin: 0;
+    white-space: pre-line;
+    font-size: 14px;
+    line-height: 1.3;
+    color: #d9c4a0;
+}
+
+.shop-pips {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #d9c4a0;
+}
+
+.shop-pip {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.35);
+    border: 2px solid rgba(255, 226, 160, 0.45);
+}
+
+.shop-pip.is-on {
+    background: radial-gradient(circle at 35% 30%, #fff3b0, #f2b630 70%);
+    border-color: #ffdf7a;
+}
+
+.shop-buy-btn {
+    grid-area: buy;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    padding: 6px 12px;
+    font-size: 18px;
+}
+
+.shop-price {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.shop-price img {
+    width: 24px;
+    height: 24px;
+}
+
+.village-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 24px;
+}
+
+.village-small-btn {
+    min-height: 40px;
+    padding: 6px 14px;
+    font-size: 13px;
+    background: linear-gradient(180deg, #8d6b55 0%, #5e4434 100%);
+    box-shadow: none;
+}
+
+/* Phones in landscape: keep everything large, just tighten the spacing. */
+@media (max-height: 500px) {
+    .village-card { padding: 0 12px 16px; }
+    .village-header { margin: 0 -12px; padding: 8px 150px 8px 12px; gap: 14px; }
+    .village-card h2 { font-size: 22px; }
+    .village-wallet { font-size: 20px; gap: 14px; }
+    .village-wallet img { width: 26px; height: 26px; }
+    .village-card h3 { margin: 16px 0 10px; font-size: 18px; }
+    .village-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+    .shop-card { grid-template-columns: 76px 1fr; padding: 12px; gap: 10px 12px; }
+    .shop-icon-wrap { width: 76px; height: 76px; }
+    .shop-icon { width: 70px; height: 70px; }
+}
+
+/* Keep the village centred when the game container is wider than the card (desktop fullscreen). */
+.village-screen {
+    flex-direction: row;
+}
+
+@media screen and (pointer: fine) and (min-width: 1025px) {
+    .game-presentation:fullscreen .village-card {
+        max-width: 1120px;
+    }
+
+    .game-presentation:fullscreen .village-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Key item for the next level */
+.shop-card.is-key {
+    grid-template-areas:
+        "badge badge"
+        "icon body"
+        "buy buy";
+    order: -1;
+    border-color: #ffd84d;
+    box-shadow: 0 0 0 2px rgba(255, 216, 77, 0.35), 0 0 18px rgba(255, 200, 60, 0.25);
+}
+
+.shop-key-badge {
+    grid-area: badge;
+    justify-self: start;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffe27a, #f2b630);
+    color: #4b220d;
+    font: 800 13px/1.2 Arial, sans-serif;
+    letter-spacing: 0.5px;
+}
+
+.shop-key-reason {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffd84d;
+}
+
+/* Game Over: what the run cost */
+.run-loss-note {
+    max-width: 80%;
+    margin: 6px auto 10px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: rgba(42, 26, 16, 0.85);
+    border: 2px solid #ffcf6b;
+    color: #ffe3a3;
+    font: 700 16px/1.35 Arial, sans-serif;
+    text-align: center;
+}
+
+.run-loss-note.d-none {
+    display: none;
+}

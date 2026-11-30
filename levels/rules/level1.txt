@@ -1,0 +1,3 @@
+HENS: 1 stomp or 1 maraca, each drops an egg
+CHICKS: never stomp them, throw a maraca
+BOSS: 3 maracas anywhere, or stomp its head

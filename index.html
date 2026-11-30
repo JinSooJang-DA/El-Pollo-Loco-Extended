@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <link rel="stylesheet" href="./styles/base.css">
+    <link rel="stylesheet" href="./styles/components.css">
+    <link rel="stylesheet" href="./styles/responsive.css">
+    <link rel="stylesheet" href="./styles/level-rules.css">
+    <link rel="stylesheet" href="./styles/village.css">
+    <link rel="stylesheet" href="./styles/village-map.css">
+    <link rel="stylesheet" href="./styles/tip-cards.css">
+    <link rel="stylesheet" href="./styles/food-bar.css">
+    <link rel="stylesheet" href="./styles/game-over.css">
+
+    <link rel="icon" type="image/webp" href="img/3_enemies/chick/walk/1.webp">
+    <title>El Pollo Loco</title>
+
+    <script src="classes/drawable-object.class.js"></script>
+    <script src="classes/movable-object.class.js"></script>
+    <script src="classes/character.class.js"></script>
+    <script src="classes/character-movement.class.js"></script>
+    <script src="classes/enemy.class.js"></script>
+    <script src="classes/small-enemy.class.js"></script>
+    <script src="classes/cloud.class.js"></script>
+    <script src="classes/coin.class.js"></script>
+    <script src="classes/egg.class.js"></script>
+    <script src="classes/status-bar-coin.class.js"></script>
+    <script src="classes/status-bar.class.js"></script>
+    <script src="classes/status-bar-bottle.class.js"></script>
+    <script src="classes/status-bar-endboss.class.js"></script>
+    <script src="classes/background-object.class.js"></script>
+    <script src="classes/keyboard.class.js"></script>
+    <script src="classes/level.class.js"></script>
+    <script src="js/spatial-audio.js"></script>
+    <script src="classes/throwable-object.class.js"></script>
+    <script src="classes/endboss.class.js"></script>
+    <script src="classes/world.class.js"></script>
+    <script src="classes/world-combat.class.js"></script>
+    <script src="classes/world-items.class.js"></script>
+    <script src="classes/world-render.class.js"></script>
+    <script src="levels/level1.js"></script>
+    <script src="levels/level2.js"></script>
+    <script src="levels/level3.js"></script>
+    <script src="levels/level4.js"></script>
+    <script src="levels/level5.js"></script>
+    <script src="levels/level6.js"></script>
+    <script src="levels/level7.js"></script>
+    <script src="levels/level8.js"></script>
+    <script src="levels/level9.js"></script>
+    <script src="levels/level10.js"></script>
+    <script src="levels/level-registry.js"></script>
+    <script src="js/progress-store.js"></script>
+    <script src="js/village.js"></script>
+    <script src="js/village-map.js"></script>
+    <script src="js/tip-cards.js"></script>
+    <script src="js/food-bar.js"></script>
+    <script src="js/level-rules.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/menu-credits.js"></script>
+    <script src="js/game-audio.js"></script>
+    <script src="js/game-flow.js"></script>
+    <script src="js/story-videos.js"></script>
+    <script src="js/extra-life-system.js"></script>
+    <script src="js/extra-life-ending.js"></script>
+    <script src="js/bgm-player.js"></script>
+    <script src="js/game-input-touch.js"></script>
+    <script src="js/game-input-ui.js"></script>
+    <script src="js/game-input-navigation.js"></script>
+    <script src="js/game-input-menu.js"></script>
+    <script src="js/game-input-focus.js"></script>
+    <script src="js/desktop-scale.js"></script>
+</head>
+
+<body onload="init(); startLoadingAnimation()">
+    <main class="game-presentation">
+        <h1>El Pollo Loco</h1>
+
+        <!-- SNS Link Preview -->
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://jinsoojang-da.github.io/el-pollo-loco/">
+        <meta property="og:title" content="El Pollo Loco">
+        <meta property="og:description" content="Run, jump, throw maracas and defeat the enemies!">
+        <meta property="og:image" content="https://jinsoojang-da.github.io/el-pollo-loco/img/sns-link.webp">
+
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="El Pollo Loco">
+        <meta name="twitter:description" content="Run, jump, throw maracas and defeat the enemies!">
+        <meta name="twitter:image" content="https://jinsoojang-da.github.io/el-pollo-loco/img/sns-link.webp">
+
+        <div class="game-container" id="gameContainer">
+
+            <div id="extraLifeCounter"></div>
+            <div id="foodBar" class="food-bar d-none" aria-label="Food bag"></div>
+
+            <!-- Static HUD and feedback templates toggled or cloned by JS -->
+            <template id="extraLifeIconTemplate">
+                <img class="extra-life-icon" src="img/extra-life-big.webp" alt="Extra life" title="Extra life">
+            </template>
+            <div id="reviveMessage" class="revive-message" aria-live="polite">EXTRA LIFE SAVED YOU!</div>
+            <!-- Collapsible navigation menu -->
+            <details class="game-menu">
+                <summary>Menu</summary>
+                <div class="top-nav-bar">
+                    <button id="pauseBtn" class="nav-icon-btn" onclick="togglePause()">Pause</button>
+                    <button id="menuBtn" class="nav-icon-btn" onclick="backToMainMenu()">Main Menu</button>
+                    <button class="nav-icon-btn" onclick="openSettingsDialog()">Settings</button>
+                    <button class="nav-icon-btn" onclick="openImpressum()">Legal Notice</button>
+                    <button class="nav-icon-btn" onclick="openInfoDialog()">How to Play</button>
+                    <button id="creditsBtn" class="nav-icon-btn" onclick="openMenuCredits()">Credits</button>
+                    <button class="nav-icon-btn" onclick="toggleFullscreen()">Fullscreen</button>
+                </div>
+            </details>
+
+            <button id="soundBtn" class="sound-toggle-btn" type="button" onclick="toggleMute()"
+                aria-label="Mute sound">
+                <img id="soundIcon" src="img/sound-on.webp" alt="Sound On">
+            </button>
+
+            <!-- Start screen BGM playlist -->
+            <details id="bgmMenu" class="bgm-menu">
+                <summary>♫ BGM</summary>
+
+                <div class="bgm-panel">
+                    <h3>Soundtrack</h3>
+
+                    <button class="playlist-track is-playing" onclick="selectPlaylistTrack(0)">01 · Main Theme</button>
+                    <button class="playlist-track" onclick="selectPlaylistTrack(1)">02 · Desert Adventure</button>
+                    <button class="playlist-track" onclick="selectPlaylistTrack(2)">03 · Boss Battle</button>
+                    <button class="playlist-track" onclick="selectPlaylistTrack(3)">04 · Game Over</button>
+                    <button class="playlist-track" onclick="selectPlaylistTrack(4)">05 · Victory</button>
+
+                    <div class="bgm-player-controls">
+                        <button onclick="playPreviousTrack()" title="Previous">⏮</button>
+                        <button id="bgmPlayBtn" onclick="togglePlaylistPlayback()" title="Play or pause">⏸</button>
+                        <button onclick="playNextTrack()" title="Next">⏭</button>
+                    </div>
+
+                    <div class="bgm-player-options">
+                        <button id="bgmShuffleBtn" onclick="togglePlaylistShuffle()">Shuffle: Off</button>
+                        <button id="bgmRepeatBtn" onclick="togglePlaylistRepeat()">Repeat: List</button>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Game canvas -->
+            <canvas id="canvas" width="720" height="480"></canvas>
+
+            <!-- Pause screen -->
+            <div id="pauseScreen" class="overlay-screen d-none">
+                <h2 class="pause-title">GAME PAUSED</h2>
+                <button id="resumeBtn" class="western-action-button western-start-button" onclick="togglePause()">
+                    RESUME GAME
+                </button>
+            </div>
+
+            <!-- Start screen -->
+            <div id="startScreen" class="overlay-screen start-screen-layout">
+                <video id="startVideo" class="start-bg" autoplay muted loop playsinline
+                    poster="img/9_intro_outro_screens/start/start-video-poster.webp">
+                    <source src="videos/stat-video.mp4" type="video/mp4">
+                </video>
+
+                <button id="startBtn" class="western-action-button western-start-button" onclick="startGame()">
+                    START GAME
+                </button>
+            </div>
+
+            <!-- Start screen keyboard guide -->
+            <div id="startControls" class="start-controls">
+                <img class="start-controls-guide" src="img/start-controls.webp"
+                    alt="Arrow keys: Move, Space: Jump, D: Throw">
+            </div>
+
+            <!-- Level rules displayed before each level starts -->
+            <div id="levelRulesScreen" class="overlay-screen level-rules-screen d-none" role="dialog" aria-modal="true"
+                aria-labelledby="levelRulesTitle">
+                <div class="level-rules-card">
+                    <h2 id="levelRulesTitle">LEVEL 1</h2>
+                    <div id="levelTipCard" class="tip-card"></div>
+                    <p id="levelRulesText">Loading level rules...</p>
+                    <button id="levelRulesStartBtn" class="level-action-button" onclick="continueLevel()" disabled>
+                        START LEVEL · SPACE ↵
+                    </button>
+                </div>
+            </div>
+
+            <!-- Story videos between the menu, levels and finale -->
+            <div id="storyVideoScreen" class="story-video-screen d-none" role="dialog" aria-label="Story video">
+                <video id="storyVideo" class="story-video" playsinline></video>
+                <button id="storyVideoSkipBtn" class="story-video-skip" type="button" onclick="skipStoryVideo()">
+                    SKIP · SPACE
+                </button>
+            </div>
+
+
+            <!-- Game instructions -->
+            <div id="infoDialog" class="dialog-overlay d-none" onclick="closeOnBackdrop(event)">
+                <div class="dialog-card">
+                    <button class="dialog-close-btn" aria-label="Close How to Play"
+                        onclick="closeInfoDialog()">✕</button>
+
+                    <h2>How to Play</h2>
+
+                    <div class="dialog-content" tabindex="0" role="region" aria-label="How to Play content">
+                        <h3>Controls</h3>
+                        <p><strong>← →</strong> Move</p>
+                        <p><strong>SPACE</strong> Jump / Stomp / Start Level</p>
+                        <p><strong>D</strong> Throw Maraca</p>
+                        <p><strong>1 / 2 / 3</strong> or click a food icon: eat food bought in the village</p>
+
+                        <h3>Menu &amp; Accessibility</h3>
+                        <p><strong>ESC</strong> Open / Close Menu / Go Back</p>
+                        <p><strong>TAB / SHIFT + TAB</strong> Navigate Buttons and Controls</p>
+                        <p><strong>ARROW KEYS</strong> Navigate Menus and Screen Buttons</p>
+                        <p><strong>↑ / ↓</strong> Scroll How to Play and Legal Notice</p>
+                        <p><strong>ENTER / SPACE</strong> Select</p>
+                        <p><strong>LEFT / RIGHT</strong> Adjust Volume (in Settings)</p>
+
+                        <h3 class="guide-section-heading">
+                            <img class="guide-icon" src="img/3_enemies/hen/walk/1.webp"
+                                alt="Enemy enemy">
+                            Enemy Combat
+                        </h3>
+                        <p>Stomp enemies or throw maracas.</p>
+                        <p class="guide-copy-with-icon">
+                            <img class="guide-icon" src="img/3_enemies/chick/walk/1.webp"
+                                alt="Small enemy">
+                            <span>Small enemies cannot be stomped! Use maracas instead.</span>
+                        </p>
+
+                        <h3 class="guide-section-heading">
+                            <span class="guide-icon-pair">
+                                <img class="guide-icon" src="img/hud/hero-badge.webp"
+                                    alt="Health icon">
+                                <img class="guide-icon" src="img/coin-full.webp" alt="Coin icon">
+                            </span>
+                            Health &amp; Coins
+                        </h3>
+                        <p>Coins and eggs are your money. Hens drop an egg when they are defeated. Spend both in the village shop on costumes and Mexican food.</p>
+                        <p>Coins come back every time you replay a level. Each level also hides one big glowing coin that hangs too high &ndash; buy Jumping Beans to reach it. It is worth 3 coins!</p>
+
+                        <h3 class="guide-section-heading">
+                            <img class="guide-icon" src="img/4_boss/v2/walk/1.webp" alt="Boss enemy">
+                            Boss Battles
+                        </h3>
+                        <p>Wait 3 seconds between successful attacks.</p>
+
+                        <h3 class="guide-section-heading">
+                            <img class="guide-icon" src="img/extra-life-big.webp" alt="Extra life">
+                            Extra lives &amp; Rewards
+                        </h3>
+                        <p>Finish levels 2&ndash;10 with full health to earn an extra life.</p>
+                        <p>An extra life (sombrero) revives Hero once when he falls.</p>
+                        <p>Finish the game with 5 or more sombreros for an ending reward: 5 = The Survivor, 6 = The Fearless, 7 or more = the Golden Sombrero.</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Village: treasure map with the level road, and the shop -->
+            <div id="villageScreen" class="overlay-screen village-screen d-none" role="dialog" aria-modal="true"
+                aria-labelledby="villageTitle">
+                <div class="village-card">
+                    <div class="village-header">
+                        <button id="villageBackBtn" class="village-back-btn d-none" type="button"
+                            onclick="showVillageMap()">◀ MAP</button>
+                        <h2 id="villageTitle">TREASURE MAP</h2>
+                        <div class="village-wallet">
+                            <span><img src="img/coin-full.webp" alt="Coins"><b id="villageCoins">0</b></span>
+                            <span><i class="egg-dot" aria-label="Eggs"></i><b id="villageEggs">0</b></span>
+                        </div>
+                    </div>
+                    <div id="villageMap" class="village-map">
+                        <svg class="map-art" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+                            <g class="map-doodles">
+                                <path d="M300,330 L345,262 L372,300 L395,270 L430,330 Z"/>
+                                <path d="M335,282 L345,262 L356,280"/>
+                                <path d="M610,338 L655,275 L690,318 L712,288 L748,338 Z"/>
+                                <path d="M645,290 L655,275 L667,292"/>
+                                <path d="M200,318 L200,272 M200,292 C188,292 186,282 186,276 M200,286 C212,286 214,276 214,270"/>
+                                <path d="M800,338 L800,292 M800,312 C788,312 786,302 786,296 M800,306 C812,306 814,296 814,290"/>
+                                <path d="M40,520 C90,505 140,530 200,515 M760,40 C820,28 880,48 950,36"/>
+                                <circle cx="940" cy="505" r="34"/>
+                                <path class="map-compass-needle" d="M940,470 L950,505 L940,540 L930,505 Z"/>
+                                <text x="940" y="462" text-anchor="middle">N</text>
+                            </g>
+                            <path class="map-trail-glow" d="M100,150 C132,145 227,120 290,122 C353,124 415,159 480,160 C545,161 613,127 680,126 C747,125 834,126 880,152 C926,178 955,239 955,282 C955,325 926,385 880,412 C834,439 747,443 680,442 C613,441 545,404 480,404 C415,404 352,439 290,440 C228,441 149,433 110,410 C71,387 67,318 58,300"/>
+                            <path class="map-trail" d="M100,150 C132,145 227,120 290,122 C353,124 415,159 480,160 C545,161 613,127 680,126 C747,125 834,126 880,152 C926,178 955,239 955,282 C955,325 926,385 880,412 C834,439 747,443 680,442 C613,441 545,404 480,404 C415,404 352,439 290,440 C228,441 149,433 110,410 C71,387 67,318 58,300"/>
+                            <path class="map-x" d="M44,286 L72,314 M72,286 L44,314"/>
+                        </svg>
+                        <p class="map-motto">FOLLOW THE ROAD TO HER</p>
+                        <div id="villageLevels" class="map-levels"></div>
+                        <button id="villageShopBtn" class="map-shop" type="button" onclick="showVillageShop()" aria-label="Open the shop">
+                            <svg viewBox="0 0 120 100" aria-hidden="true">
+                                <ellipse cx="60" cy="94" rx="54" ry="6" fill="rgba(80,40,10,0.25)"/>
+                                <rect x="14" y="40" width="92" height="54" rx="4" fill="#e8b878" stroke="#6b3a17" stroke-width="3"/>
+                                <path d="M6,44 L60,10 L114,44 Z" fill="#c4532d" stroke="#6b3a17" stroke-width="3" stroke-linejoin="round"/>
+                                <path d="M20,40 L100,40" stroke="#8b3a1a" stroke-width="3"/>
+                                <rect x="48" y="60" width="24" height="34" rx="11" fill="#7a3f1c" stroke="#4b220d" stroke-width="2"/>
+                                <rect x="22" y="56" width="18" height="16" rx="2" fill="#5fb3b0" stroke="#6b3a17" stroke-width="2"/>
+                                <rect x="80" y="56" width="18" height="16" rx="2" fill="#5fb3b0" stroke="#6b3a17" stroke-width="2"/>
+                                <path d="M18,40 L30,50 L42,40 L54,50 L66,40 L78,50 L90,40 L102,50" fill="none" stroke="#ffd84d" stroke-width="3"/>
+                            </svg>
+                            <span class="map-shop-sign">SHOP</span>
+                            <span id="villageShopAlert" class="map-shop-alert d-none">KEY ITEM!</span>
+                        </button>
+                        <div class="map-goal" style="left: 5.8%; top: 53.6%;" aria-hidden="true">♥<small>???</small></div>
+                        <img class="map-critter" src="img/3_enemies/hen/walk/1.webp" alt="" style="left: 39%; top: 38%;">
+                        <img class="map-critter is-flipped" src="img/3_enemies/hen/walk/3.webp" alt="" style="left: 78%; top: 85%;">
+                        <img class="map-critter is-small" src="img/3_enemies/chick/walk/1.webp" alt="" style="left: 20%; top: 85%;">
+                    </div>
+                    <div id="villageShop" class="village-shop d-none">
+                        <h3>COSTUMES</h3>
+                        <div id="villageCostumes" class="village-grid"></div>
+                        <h3>MEXICAN FOOD <small>Buy now, eat during a level</small></h3>
+                        <div id="villageFoods" class="village-grid"></div>
+                        <div class="village-footer">
+                            <button id="villageResetBtn" class="village-small-btn" type="button"
+                                onclick="confirmResetProgress()">RESET PROGRESS</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Extra life reward screen -->
+            <div id="extraLifeRewardScreen" class="overlay-screen d-none">
+                <div class="level-rules-card">
+                    <h2>ONE MORE ROUND!</h2>
+                    <img id="extraLifeRewardImage" class="level-rules-image" src="img/extra-life-reward.webp"
+                        alt="Extra life reward">
+                    <p>EXTRA LIFE +1</p>
+                    <p>You earned an extra chance!</p>
+                    <button class="level-action-button" onclick="continueAfterExtraLife()">
+                        CONTINUE
+                    </button>
+                </div>
+            </div>
+
+            <!-- Game result screen -->
+            <div id="endingRewardScreen" class="overlay-screen ending-reward-screen d-none" aria-live="polite">
+                <div class="level-rules-card">
+                    <video id="endingRewardVideo" class="ending-reward-media d-none" playsinline></video>
+                    <img id="endingRewardImage" class="ending-reward-media is-image d-none" src="" alt="">
+                    <button id="endingPauseBtn" class="western-action-button western-ending-button" type="button"
+                        onclick="toggleEndingPause()">
+                        PAUSE
+                    </button>
+                </div>
+            </div>
+
+            <div id="restartScreen" class="overlay-screen d-none">
+                <img id="endScreenImg" src="" alt="Game Result" class="end-result-img d-none">
+                <div id="lossBanner" class="loss-banner d-none" role="img" aria-label="Oh no! You lost">
+                    <h2 class="loss-banner-title">
+                        <span class="loss-banner-top">OH NO!</span>
+                        <span class="loss-banner-main">YOU LOST</span>
+                    </h2>
+                    <div class="loss-banner-hero-wrap">
+                        <img class="loss-banner-hero" src="img/gameover/hero-down.webp" alt="">
+                    </div>
+                </div>
+                <p id="runLossNote" class="run-loss-note d-none" aria-live="polite"></p>
+
+                <div id="endCredits" class="end-credits d-none" aria-label="End credits">
+                    <video id="endVideo" class="end-bg" autoplay muted loop playsinline
+                        poster="img/You won, you lost/You win B.webp">
+                        <source src="videos/end-video.mp4" type="video/mp4">
+                    </video>
+                    <div class="credits-copy" aria-live="polite">
+                        <p class="credit-entry" style="--credit-delay: 0s">
+                            <span class="credit-role">CREATED DURING THE FRONTEND COURSE AT</span>
+                            <strong class="credit-name">DEVELOPER AKADEMIE</strong>
+                        </p>
+                        <p class="credit-entry" style="--credit-delay: 4.5s">
+                            <span class="credit-role">FOUNDER OF DEVELOPER AKADEMIE &amp; ORIGINAL GAME TUTORIAL</span>
+                            <strong class="credit-name">JUNUS ERGIN</strong>
+                        </p>
+                        <p class="credit-entry" style="--credit-delay: 9s">
+                            <span class="credit-role">LEAD INSTRUCTOR &amp; DAILY LIVE SESSIONS</span>
+                            <strong class="credit-name">GIULIANO GIOIA</strong>
+                        </p>
+                        <p class="credit-entry" style="--credit-delay: 13.5s">
+                            <span class="credit-role">VIDEO COURSE INSTRUCTOR</span>
+                            <strong class="credit-name">KEVIN KOVAC</strong>
+                        </p>
+                        <p class="credit-entry" style="--credit-delay: 18s">
+                            <span class="credit-role">SUBSTITUTE INSTRUCTOR</span>
+                            <strong class="credit-name">MARCO GOLLMER</strong>
+                        </p>
+                        <p class="credit-entry" style="--credit-delay: 22.5s">
+                            <span class="credit-role">INSTRUCTOR &amp; PROJECT REVIEW</span>
+                            <strong class="credit-name">BJÖRN DAIGGER</strong>
+                        </p>
+                        <p class="credit-entry" style="--credit-delay: 27s">
+                            <span class="credit-role">GAME DESIGN &amp; EXTENDED DEVELOPMENT</span>
+                            <strong class="credit-name">JIN SOO JANG</strong>
+                        </p>
+                        <p class="credit-entry" style="--credit-delay: 31.5s">
+                            <span class="credit-role">PROGRAMMING &amp; AI ASSISTANCE</span>
+                            <strong class="credit-name">JIN SOO JANG</strong>
+                            <em class="credit-note">with ChatGPT · Claude · Google Gemini<br>Meta Muse · DeepSeek</em>
+                        </p>
+                        <p class="credit-entry" style="--credit-delay: 36s">
+                            <span class="credit-role">ORIGINAL GAME ARTWORK</span>
+                            <strong class="credit-name">DEVELOPER AKADEMIE</strong>
+                        </p>
+                        <p class="credit-entry" style="--credit-delay: 40.5s">
+                            <span class="credit-role">ADDITIONAL GRAPHICS &amp; VISUAL DESIGN</span>
+                            <strong class="credit-name">JIN SOO JANG</strong>
+                        </p>
+                        <p class="credit-entry" style="--credit-delay: 45s">
+                            <span class="credit-role">MUSIC</span>
+                            <strong class="credit-name">JIN SOO JANG &amp; GOOGLE GEMINI (LYRIA)</strong>
+                        </p>
+                        <p class="credit-entry" style="--credit-delay: 49.5s">
+                            <span class="credit-role">SOUND EFFECTS</span>
+                            <strong class="credit-name">PIXABAY &amp; OTHER SOUND RESOURCES</strong>
+                        </p>
+                        <p class="credit-entry" style="--credit-delay: 54s">
+                            <span class="credit-role">AI CINEMATICS</span>
+                            <strong class="credit-name">GOOGLE FLOW</strong>
+                        </p>
+                        <p class="credit-entry" style="--credit-delay: 58.5s">
+                            <span class="credit-role">VIDEO EDITING</span>
+                            <strong class="credit-name">JIN SOO JANG</strong>
+                        </p>
+                        <p class="credit-entry" style="--credit-delay: 63s">
+                            <span class="credit-role">STORY &amp; SCREENPLAY</span>
+                            <strong class="credit-name">JIN SOO JANG</strong>
+                        </p>
+                        <p class="credit-entry" style="--credit-delay: 67.5s">
+                            <span class="credit-role">CREATIVE DIRECTION &amp; PRODUCTION</span>
+                            <strong class="credit-name">JIN SOO JANG</strong>
+                        </p>
+                        <p class="credit-entry" style="--credit-delay: 72s">
+                            <span class="credit-role">SPECIAL THANKS</span>
+                            <strong class="credit-name">GIULIANO GIOIA</strong>
+                            <strong class="credit-name">DEVELOPER AKADEMIE</strong>
+                        </p>
+                        <p class="credit-entry" style="--credit-delay: 76.5s">
+                            <span class="credit-role">A VERY SPECIAL THANK YOU</span>
+                            <strong class="credit-name">TO ALL THE ENEMIES!</strong>
+                            <em class="credit-note">For their patience, courage, and countless sacrifices.</em>
+                        </p>
+                        <p class="credit-entry" style="--credit-delay: 81s">
+                            <span class="credit-role">FINAL COMEDY CARD</span>
+                            <strong class="credit-name">NO ENEMIES WERE INTENTIONALLY HARMED IN THE MAKING OF THIS
+                                GAME.</strong>
+                        </p>
+                        <p class="credit-entry" style="--credit-delay: 85.5s">
+                            <span class="credit-role">THE END</span>
+                            <strong class="credit-name">¡HASTA LA PRÓXIMA, AMIGOS!</strong>
+                            <em class="credit-note">THE ENEMIES WILL RETURN…</em>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="end-buttons-group">
+                    <button id="menuCreditsBackBtn" class="western-action-button western-ending-button d-none"
+                        type="button" onclick="closeMenuCredits()">
+                        BACK TO MENU
+                    </button>
+                    <div class="end-revive-row">
+                        <button id="retryLevelBtn" class="d-none" onclick="retryCurrentLevel()">
+                            <img src="img/extra-life-big.webp" alt="">
+                            <span>REVIVE WITH EXTRA LIFE</span>
+                            <span>× 1</span>
+                        </button>
+                    </div>
+                    <div class="end-secondary-row">
+                        <button id="restartBtn" class="western-action-button western-ending-button"
+                            onclick="restartGame()">
+                            NEW START
+                        </button>
+                        <button id="homeBtn" class="western-action-button western-ending-button"
+                            onclick="backToMainMenu()">
+                            MAIN MENU
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Volume settings -->
+            <div id="settingsDialog" class="dialog-overlay d-none" role="dialog" aria-modal="true"
+                aria-labelledby="settingsDialogTitle" onclick="closeSettingsOnBackdrop(event)">
+                <div class="dialog-card">
+                    <button class="dialog-close-btn" aria-label="Close volume settings"
+                        onclick="closeSettingsDialog()">✕</button>
+                    <h2 id="settingsDialogTitle">Volume Settings</h2>
+
+                    <div class="dialog-content">
+                        <div class="volume-control-row">
+                            <label for="bgmSlider">BGM Volume</label>
+                            <input type="range" id="bgmSlider" min="0" max="1" step="0.05" value="0.25"
+                                oninput="changeBgmVolume(this.value)">
+                        </div>
+
+                        <div class="volume-control-row">
+                            <label for="sfxSlider">SFX Volume</label>
+                            <input type="range" id="sfxSlider" min="0" max="1" step="0.05" value="0.5"
+                                oninput="changeSfxVolume(this.value)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Legal Notice dialog -->
+            <div id="legalDialog" class="dialog-overlay d-none" onclick="closeLegalOnBackdrop(event)">
+                <div class="dialog-card legal-card">
+                    <button class="dialog-close-btn" aria-label="Close legal notice"
+                        onclick="closeLegalNotice()">✕</button>
+                    <h2>Legal Notice</h2>
+
+                    <div class="legal-content" tabindex="0" role="region" aria-label="Legal notice content">
+                        <h3>Project Information</h3>
+                        <p>
+                            <strong>Project:</strong> El Pollo Loco - Jump & Run Game
+                            <br>
+                            <strong>Developer:</strong> Jin Soo Jang, Student at Developer Akademie
+                            <br>
+                            <strong>Purpose:</strong> Educational frontend development project
+                        </p>
+
+                        <p>
+                            This game was created for learning and practice
+                            purposes only. It is a non-commercial student project.
+                        </p>
+
+                        <h3>Music and Sound Effects</h3>
+                        <p>
+                            All background music was created by the developer
+                            using artificial intelligence (AI).
+                        </p>
+
+                        <p>
+                            Sound effects were obtained from
+                            <a href="https://pixabay.com/" target="_blank" rel="noopener noreferrer">Pixabay</a>
+                            or created using free sound generation tools.
+                        </p>
+
+                        <h3>Copyright</h3>
+                        <p>
+                            Original project content is subject to applicable
+                            copyright laws. Third-party assets remain subject
+                            to their respective licenses and usage conditions.
+                        </p>
+
+                        <h3>Disclaimer</h3>
+                        <p>
+                            This game is provided as an educational and
+                            demonstration project.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Touch controls occupy the screen space beside, never over, the 3:2 game. -->
+        <div class="mobile-controls-container" aria-label="Touch controls">
+            <div class="touch-group-left">
+                <button id="btnLeft" class="touch-btn" aria-label="Move left">◀</button>
+                <button id="btnRight" class="touch-btn" aria-label="Move right">▶</button>
+            </div>
+
+            <div class="touch-group-right">
+                <button id="btnThrow" class="touch-btn" aria-label="Throw maraca">THROW</button>
+                <button id="btnJump" class="touch-btn" aria-label="Jump">JUMP</button>
+            </div>
+        </div>
+
+        <!-- Portrait orientation warning (inside main so it stays visible in fullscreen) -->
+        <div id="turnDeviceScreen" class="turn-device-overlay">
+            <div class="turn-icon">🔄</div>
+            <h2>Please turn your device</h2>
+            <p>This game can only be played in landscape mode.</p>
+        </div>
+    </main>
+
+    <!-- Hero loading animation -->
+    <div id="loadingScreen">
+        <img id="loadingHero" src="img/2_hero/v2/walk/W-1.webp" alt="Hero running">
+    </div>
+</body>
+
+</html>

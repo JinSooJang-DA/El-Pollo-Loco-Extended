@@ -1,0 +1,300 @@
+/* Treasure map: the road through levels 1-10 to the mysterious lady, with the shop in the middle. */
+
+.village-card.is-map {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding-bottom: 0;
+}
+
+.village-map {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    margin: 0 -16px;
+    container-type: size;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 28% 22%, rgba(255, 250, 230, 0.6), transparent 55%),
+        radial-gradient(ellipse at 78% 82%, rgba(150, 100, 45, 0.28), transparent 60%),
+        radial-gradient(circle at 62% 30%, rgba(150, 100, 45, 0.12), transparent 18%),
+        linear-gradient(180deg, #f0dcab 0%, #e3c48a 100%);
+    box-shadow: inset 0 0 44px rgba(90, 50, 15, 0.55), inset 0 0 6px rgba(60, 30, 10, 0.8);
+}
+
+.village-map.d-none,
+.village-shop.d-none,
+.village-back-btn.d-none,
+.map-shop-alert.d-none {
+    display: none;
+}
+
+.map-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.map-doodles path,
+.map-doodles circle {
+    fill: none;
+    stroke: rgba(107, 68, 35, 0.42);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.map-doodles .map-compass-needle {
+    fill: rgba(139, 58, 26, 0.45);
+}
+
+.map-trail-glow {
+    fill: none;
+    stroke: rgba(255, 244, 210, 0.7);
+    stroke-width: 16;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.map-trail {
+    fill: none;
+    stroke: #8b3a1a;
+    stroke-width: 4;
+    stroke-dasharray: 2 12;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.map-motto {
+    position: absolute;
+    left: 50%;
+    bottom: 3%;
+    transform: translateX(-50%);
+    margin: 0;
+    font: 4cqh/1.1 'Rye', cursive, serif;
+    letter-spacing: 1px;
+    color: rgba(107, 50, 20, 0.85);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* Level markers */
+.map-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: min(16cqh, 9.5cqw);
+    aspect-ratio: 1;
+    padding: 0;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Rye', cursive, serif;
+    color: #fff1cf;
+    background: radial-gradient(circle at 35% 30%, #e9a04a, #854019 75%);
+    border: 3px solid #54270f;
+    box-shadow: 0 4px 0 #4b220d, 0 6px 10px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.map-node-label {
+    font: 800 max(8px, 2.3cqh)/1 Arial, sans-serif;
+    letter-spacing: 0.5px;
+}
+
+.map-node-number {
+    font-size: 6.5cqh;
+    line-height: 1;
+    text-shadow: 2px 2px 0 #4b220d;
+}
+
+.map-node.is-cleared {
+    background: radial-gradient(circle at 35% 30%, #93d67c, #2b6328 75%);
+}
+
+.map-node-check {
+    position: absolute;
+    top: -16%;
+    right: -16%;
+    width: 38%;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 2px solid #54270f;
+    background: #ffd84d;
+    color: #2b6328;
+    font: 900 3.6cqh/1 Arial, sans-serif;
+}
+
+.map-node.is-next {
+    animation: map-pulse 1.4s ease-in-out infinite;
+}
+
+.map-node.is-final:not(:disabled) {
+    border-color: #ffd84d;
+}
+
+.map-node:disabled {
+    color: rgba(84, 39, 15, 0.55);
+    background: radial-gradient(circle at 35% 30%, #e2cba2, #b49468 75%);
+    border: 3px dashed rgba(84, 39, 15, 0.55);
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.map-node:disabled .map-node-number {
+    text-shadow: none;
+}
+
+.map-node:not(:disabled):hover {
+    filter: brightness(1.1);
+    transform: translate(-50%, -50%) scale(1.07);
+}
+
+.map-node:focus-visible,
+.map-shop:focus-visible {
+    outline: 3px solid #fff3b0;
+    outline-offset: 3px;
+}
+
+.map-hero {
+    position: absolute;
+    bottom: 88%;
+    left: 50%;
+    width: 72%;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.4));
+    animation: map-hop 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes map-pulse {
+    0%, 100% { box-shadow: 0 4px 0 #4b220d, 0 0 0 0 rgba(255, 216, 77, 0.85); }
+    50% { box-shadow: 0 4px 0 #4b220d, 0 0 0 1.8cqh rgba(255, 216, 77, 0); }
+}
+
+@keyframes map-hop {
+    from { transform: translate(-50%, 0); }
+    to { transform: translate(-50%, -14%); }
+}
+
+@keyframes map-bob {
+    from { transform: translateY(0); }
+    to { transform: translateY(-20%); }
+}
+
+/* Shop building */
+.map-shop {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: min(23cqh, 15cqw);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.map-shop svg {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 4px 3px rgba(60, 30, 10, 0.35));
+    transition: transform 0.15s ease;
+}
+
+.map-shop:hover svg {
+    transform: scale(1.06);
+}
+
+.map-shop-sign {
+    margin-top: -6%;
+    padding: 0.5cqh 2.2cqh;
+    font: 4.4cqh/1.1 'Rye', cursive, serif;
+    color: #fff1cf;
+    background: linear-gradient(180deg, #c9762f, #854019);
+    border: 2px solid #54270f;
+    border-radius: 8px;
+    text-shadow: 1px 1px 0 #4b220d;
+}
+
+.map-shop-alert {
+    position: absolute;
+    top: -10%;
+    right: -30%;
+    padding: 0.6cqh 1.4cqh;
+    border-radius: 999px;
+    border: 2px solid #54270f;
+    background: linear-gradient(180deg, #ffe27a, #f2b630);
+    color: #4b220d;
+    font: 800 2.6cqh/1.1 Arial, sans-serif;
+    white-space: nowrap;
+    animation: map-bob 0.8s ease-in-out infinite alternate;
+}
+
+/* The goal and the hens on the road */
+.map-goal {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+    color: #b3261e;
+    font: 9cqh/1 Georgia, serif;
+    text-shadow: 0 2px 0 rgba(255, 255, 255, 0.45);
+    animation: map-bob 1.2s ease-in-out infinite alternate;
+}
+
+.map-goal small {
+    font: 2.8cqh/1.2 'Rye', cursive, serif;
+    color: #6b3214;
+    text-shadow: none;
+    white-space: nowrap;
+}
+
+.map-critter {
+    position: absolute;
+    width: 8cqh;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    filter: sepia(0.25) drop-shadow(0 2px 1px rgba(0, 0, 0, 0.3));
+}
+
+.map-critter.is-flipped {
+    transform: translate(-50%, -50%) scaleX(-1);
+}
+
+.map-critter.is-small {
+    width: 5.5cqh;
+}
+
+/* Header back button (shop view) */
+.village-back-btn {
+    flex-shrink: 0;
+    min-height: 38px;
+    padding: 4px 12px;
+    font: 15px 'Rye', cursive, serif;
+    color: #fff1cf;
+    background: linear-gradient(180deg, #df943f 0%, #b96729 48%, #854019 100%);
+    border: 3px solid #54270f;
+    border-radius: 10px;
+    text-shadow: 1px 1px 0 #4b220d;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.village-back-btn:hover {
+    filter: brightness(1.12);
+}
