@@ -1,5 +1,4 @@
-
-name: Deploy both games
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -20,26 +19,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout original
+      - name: Checkout
         uses: actions/checkout@v4
-        with:
-          ref: main
-          path: original
 
-      - name: Checkout extended
-        uses: actions/checkout@v4
-        with:
-          ref: extended
-          path: extended
-
-      - name: Prepare both games
+      - name: Prepare site
         run: |
-          mkdir -p dist/extended
-          cp -a original/. dist/
-          cp -a extended/. dist/extended/
-          rm -rf dist/.git dist/.github
-          rm -rf dist/extended/.git dist/extended/.github
-          touch dist/.nojekyll
+          mkdir -p /tmp/dist
+          cp -a . /tmp/dist/
+          rm -rf /tmp/dist/.git /tmp/dist/.github /tmp/dist/tests /tmp/dist/docs
+          touch /tmp/dist/.nojekyll
+          mv /tmp/dist ./dist
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
